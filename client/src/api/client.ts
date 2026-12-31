@@ -45,6 +45,8 @@ import type {
   VerifyCardKeyResponse,
   ActivateCardKeyRequest,
   ActivateCardKeyResponse,
+  CustomRoute,
+  CustomRouteUpsertRequest,
 } from "@rin/api";
 
 export interface SettingsConfigResponse {
@@ -179,6 +181,8 @@ export type {
   VerifyCardKeyResponse,
   ActivateCardKeyRequest,
   ActivateCardKeyResponse,
+  CustomRoute,
+  CustomRouteUpsertRequest,
 } from "@rin/api";
 
 
@@ -741,6 +745,29 @@ class RSSAPI {
 }
 
 // ============================================================================
+// Custom Routes (配置中心：组件 + 路径 + 登录要求)
+// ============================================================================
+
+class CustomRoutesAPI {
+  constructor(private http: HttpClient) {}
+
+  // GET /api/custom-routes
+  async list(): Promise<ApiResponse<CustomRoute[]>> {
+    return this.http.get<CustomRoute[]>("/api/custom-routes");
+  }
+
+  // POST /api/custom-routes (admin)
+  async upsert(body: CustomRouteUpsertRequest): Promise<ApiResponse<CustomRoute>> {
+    return this.http.post<CustomRoute>("/api/custom-routes", body);
+  }
+
+  // DELETE /api/custom-routes/:id (admin)
+  async remove(id: number): Promise<ApiResponse<{ success: boolean }>> {
+    return this.http.delete<{ success: boolean }>(`/api/custom-routes/${id}`);
+  }
+}
+
+// ============================================================================
 // Main API Client Class
 // ============================================================================
 
@@ -761,6 +788,7 @@ export class ApiClient {
   auth: AuthAPI;
   wp: WordPressAPI;
   rss: RSSAPI;
+  customRoutes: CustomRoutesAPI;
 
   constructor(baseUrl: string) {
     this.http = new HttpClient(baseUrl);
@@ -779,6 +807,7 @@ export class ApiClient {
     this.auth = new AuthAPI(this.http);
     this.wp = new WordPressAPI(this.http);
     this.rss = new RSSAPI(baseUrl);
+    this.customRoutes = new CustomRoutesAPI(this.http);
   }
 }
 

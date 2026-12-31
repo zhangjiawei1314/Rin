@@ -8,6 +8,7 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  AppstoreOutlined,
 } from '@ant-design/icons'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -59,6 +60,17 @@ export function AntdAdminLayout({ children }: AntdAdminLayoutProps) {
         {
           key: '/admin/navigation',
           label: t('antd.menu.navigation', '导航栏页面'),
+        },
+      ],
+    },
+    {
+      key: '/admin/config-center',
+      icon: <AppstoreOutlined />,
+      label: t('antd.menu.config_center', '配置中心'),
+      children: [
+        {
+          key: '/admin/config-center/routes',
+          label: t('antd.menu.config_center_routes', '配置页面'),
         },
       ],
     },

@@ -542,3 +542,29 @@ export interface GoldAnalysisResponse {
     fxUsdcny: number | null;
   };
 }
+
+// ============================================================================
+// Custom Routes (配置中心：组件 + 路径 + 登录要求)
+// ============================================================================
+
+export interface CustomRoute {
+  id: number;
+  path: string;
+  component: string;
+  title: string;
+  requireLogin: boolean;
+  enabled: boolean;
+  updatedBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CustomRouteUpsertRequest {
+  /** 编辑时传入，用于定位记录；新增时不传 */
+  id?: number;
+  path: string;
+  component: string;
+  title?: string;
+  requireLogin?: boolean;
+  enabled?: boolean;
+}

@@ -156,6 +156,20 @@ export const cardKeys = sqliteTable("card_keys", {
     codeIdx: index("card_keys_code_idx").on(table.code),
 }));
 
+export const customRoutes = sqliteTable("custom_routes", {
+    id: integer("id").primaryKey(),
+    path: text("path").notNull().unique(),
+    component: text("component").notNull(),
+    title: text("title").default("").notNull(),
+    requireLogin: integer("require_login").default(0).notNull(),
+    enabled: integer("enabled").default(1).notNull(),
+    updatedBy: text("updated_by").default("").notNull(),
+    createdAt: created_at,
+    updatedAt: updated_at,
+}, (table) => ({
+    pathIdx: index("custom_routes_path_idx").on(table.path),
+}));
+
 export const feedsRelations = relations(feeds, ({ many, one }) => ({
     hashtags: many(feedHashtags),
     user: one(users, {

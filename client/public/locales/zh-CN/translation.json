@@ -170,7 +170,8 @@
     "github_callback": "GitHub OAuth 回调地址应为 `https://<Worker 地址>/api/user/github/callback`，请检查 GitHub OAuth 回调地址是否正确",
     "not_found": "页面未找到",
     "permission_denied": "权限不足",
-    "title": "错误"
+    "title": "错误",
+    "login_required": "该页面需要登录后访问，请先登录"
   },
   "feed_card": {
     "published$time": "{{time}} 发布",
@@ -779,7 +780,9 @@
       "tags": "标签管理",
       "settings": "系统设置",
       "profile": "个人资料",
-      "logout": "退出登录"
+      "logout": "退出登录",
+      "config_center": "配置中心",
+      "config_center_routes": "配置页面"
     },
     "dashboard": {
       "title": "仪表盘",

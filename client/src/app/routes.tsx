@@ -18,6 +18,7 @@ import FeedEditPage from '../page/newAdmin/Feed/Edit'
 import { AdminSettingsPage } from "../page/newAdmin/Settings";
 import { UserAdminPage } from "../page/newAdmin/User";
 import { NavigationAdminPage } from "../page/newAdmin/Navigation";
+import { ConfigCenterPage } from "../page/newAdmin/ConfigCenter";
 import { ErrorPage } from "../page/error";
 import { AntdProvider } from "../components/ui/antd-provider";
 import { FeedPage, TOCHeader } from "../page/feed";
@@ -36,6 +37,7 @@ import { WritingPage } from "../page/writing";
 import { ProfileContext } from "../state/profile";
 import { tryInt } from "../utils/int";
 import { useTranslation } from "react-i18next";
+import { CustomRouteRegistry } from "./custom-routes";
 
 // 新增：Ant Design 独立路由组件
 function AntdRoute({
@@ -129,6 +131,13 @@ export function AppRoutes() {
       <AntdRoute path="/admin/navigation" requirePermission>
         <NavigationAdminPage />
       </AntdRoute>
+
+      <AntdRoute path="/admin/config-center/routes" requirePermission>
+        <ConfigCenterPage />
+      </AntdRoute>
+
+      {/* 配置中心：自定义路由（组件 + 路径 + 登录要求），持久化到 custom_routes 表 */}
+      <CustomRouteRegistry />
 
       <AdminRoute path="/admin/queue-status" requirePermission title={t("queue_status.title")} description={t("admin.queue_status_description")}>
         <QueueStatusPage />

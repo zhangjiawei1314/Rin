@@ -169,7 +169,8 @@
     "github_callback": "GitHub OAuth 回調地址應為 `https://<Worker 地址>/api/user/github/callback`，請檢查 GitHub OAuth 回調地址是否正確",
     "not_found": "頁面未找到",
     "permission_denied": "權限不足",
-    "title": "錯誤"
+    "title": "錯誤",
+    "login_required": "該頁面需要登入後訪問，請先登入"
   },
   "feed_card": {
     "published$time": "{{time}} 發布",
@@ -768,5 +769,11 @@
   "sort_latest": "最新",
   "sort_popular": "熱門",
   "total_tags": "共 {{count}} 個標籤",
-  "anonymous": "匿名"
+  "anonymous": "匿名",
+  "antd": {
+    "menu": {
+      "config_center": "配置中心",
+      "config_center_routes": "配置頁面"
+    }
+  }
 }

@@ -169,7 +169,8 @@
     "github_callback": "GitHub OAuthコールバックURLは`https://<Workerアドレス>/api/user/github/callback`である必要があります。GitHub OAuthコールバックURLが正しいか確認してください。",
     "not_found": "ページが見つかりません",
     "permission_denied": "権限がありません",
-    "title": "エラー"
+    "title": "エラー",
+    "login_required": "このページはログインが必要です。"
   },
   "feed_card": {
     "published$time": "{{time}} に公開",
@@ -768,5 +769,11 @@
   "sort_latest": "新着",
   "sort_popular": "人気",
   "total_tags": "全 {{count}} 個のタグ",
-  "anonymous": "匿名"
+  "anonymous": "匿名",
+  "antd": {
+    "menu": {
+      "config_center": "設定センター",
+      "config_center_routes": "ページルーティング"
+    }
+  }
 }
