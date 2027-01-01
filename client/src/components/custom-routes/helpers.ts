@@ -12,6 +12,7 @@ export const AVAILABLE_COMPONENTS = [
   { label: "A组件 (系统欢迎与状态面板)", value: "ComponentA" },
   { label: "B组件 (数据展示卡片)", value: "ComponentB" },
   { label: "C组件 (自定义公告页)", value: "ComponentC" },
+  { label: "D组件 (多协作者现画首页动效)", value: "ComponentD" },
 ];
 
 export function parseCustomRoutes(raw: unknown): CustomRouteItem[] | null {

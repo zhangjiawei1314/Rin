@@ -1,5 +1,6 @@
 import { Card, Statistic, Row, Col, Typography, Space, Button, Badge } from "antd";
 import { CheckCircleOutlined, InfoCircleOutlined, ArrowRightOutlined } from "@ant-design/icons";
+import { DynamicComponentD } from "./component-d";
 
 const { Title, Paragraph, Text } = Typography;
 
@@ -70,6 +71,8 @@ export function renderDynamicComponent(name: string) {
       return <DynamicComponentB />;
     case "ComponentC":
       return <DynamicComponentC />;
+    case "ComponentD":
+      return <DynamicComponentD />;
     default:
       return (
         <div style={{ padding: 48, textAlign: "center" }}>
